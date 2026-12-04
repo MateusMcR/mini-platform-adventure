@@ -1,11 +1,11 @@
-"""Copia o save da versão 1.1 para uma instalação 1.2 ainda sem campanha (ADB)."""
+"""Copia o save da versão 1.2 para uma instalação 1.3 ainda sem campanha (ADB)."""
 from pathlib import Path
 import sqlite3
 import subprocess
 import tempfile
 
-OLD = "br.uemg.passos.farois"
-NEW = OLD + ".aurora"
+OLD = "br.uemg.passos.farois.aurora"
+NEW = "br.uemg.passos.farois.mare"
 DB = "databases/expedicao.db"
 
 
@@ -25,7 +25,7 @@ def main():
     if not exists(OLD, DB):
         raise ValueError("Nenhuma campanha da versão anterior encontrada.")
     if exists(NEW, DB):
-        raise ValueError("O banco da versão 1.2 já existe. Seus dados foram preservados.")
+        raise ValueError("O banco da versão 1.3 já existe. Seus dados foram preservados.")
     with tempfile.TemporaryDirectory() as folder:
         snapshot = Path(folder) / "origem.db"
         for suffix in ("", "-wal", "-journal"):
@@ -48,7 +48,7 @@ def main():
         # A criação do link falha se o jogo já tiver criado outro banco nesse intervalo.
         adb("shell", "run-as", NEW, "ln", tmp, DB)
         adb("shell", "run-as", NEW, "rm", tmp)
-    print("Campanha e ranking copiados. Abra a versão 1.2.")
+    print("Campanha e ranking copiados. Abra a versão 1.3.")
 
 
 if __name__ == "__main__":

@@ -82,8 +82,10 @@ final class GameView extends View {
     art.rect(c, 12, 55, 166, 2, 0x66515946);
     art.rect(c, 12, 55, 166 * game.x / game.stage.goal, 2, 0xffac823e);
     button(c, 658, 8, 50, 42, "Ⅱ", false);
-    if (game.time < 4 || flagTime > game.time) {
-      String msg = flagTime > game.time ? "Bandeira ativada" : game.stage.hint;
+    boolean atChannel=Math.abs(game.x-game.stage.waterStart())<90 || game.swimming();
+    boolean atGrove=Math.abs(game.x-game.stage.trunk())<50;
+    if (game.time < 4 || flagTime > game.time || atChannel || atGrove) {
+      String msg = flagTime > game.time ? "Bandeira ativada" : atChannel?"NADAR dá uma braçada. Solte para mergulhar.":atGrove?"SUBIR e DESCER no tronco; saia pelo galho.":game.stage.hint;
       art.p.setTextSize(13);
       art.p.setTypeface(Scenery.BOLD);
       float w = art.p.measureText(msg);
@@ -100,7 +102,7 @@ final class GameView extends View {
         51,
         game.echoCooldown > 0 ? String.valueOf((int) Math.ceil(game.echoCooldown)) : "ECO",
         game.echoCooldown > 0);
-    button(c, 621, 337, 84, 58, game.swimming()?"NADAR":game.atTree()?"SUBIR":"PULO", !game.grounded);
+    button(c, 621, 337, 84, 58, game.swimming()?"NADAR":game.atTree()?(game.y<=game.stage.canopy()+2?"DESCER":"SUBIR"):"PULO", !game.grounded);
     c.restore();
     if (running && game.status != Game.RUN) {
       running = false;

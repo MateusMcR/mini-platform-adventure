@@ -13,7 +13,7 @@ final class Game {
   final boolean[] dead, coins;
   float x, y, velocityY, time, grace, jumpBuffer, shield, echoCooldown;
   int score, lives, status, events, facing = 1;
-  boolean grounded, checkpoint, climbing;
+  boolean grounded, checkpoint, climbing, descending;
   int bossLife=3;
   float bossTime;
   boolean struck;
@@ -46,7 +46,7 @@ final class Game {
     int island = checkpoint ? stage.checkpoint : 0;
     x = stage.left[island] + 28;
     y = stage.top[island];
-    climbing=false;
+    climbing=false;descending=false;
     velocityY = jumpBuffer = 0;
     grounded = true;
     grace = .09f;
@@ -56,7 +56,10 @@ final class Game {
   void jump() {
     if(status!=RUN)return;
     if(swimming()){velocityY=-360;grounded=false;events|=LEAP;return;}
-    if(atTree() && y>stage.canopy()+2){climbing=true;grounded=false;return;}
+    if(atTree() && !climbing){
+      descending=grounded && y<=stage.canopy()+2;
+      climbing=true;grounded=false;return;
+    }
     jumpBuffer=.12f;
   }
 
@@ -147,9 +150,10 @@ final class Game {
     if(climbing){
       if(Math.abs(x-stage.trunk())>24)climbing=false;
       else{
-        y=Math.max(stage.canopy(),y-105*DT);
+        if(descending)y=Math.min(stage.top[stage.grove],y+120*DT);
+        else y=Math.max(stage.canopy(),y-105*DT);
         velocityY=0;
-        if(y<=stage.canopy()){climbing=false;grounded=true;grace=.09f;}
+        if((descending && y>=stage.top[stage.grove]) || (!descending && y<=stage.canopy())){climbing=false;grounded=true;grace=.09f;}
         return;
       }
     }

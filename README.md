@@ -16,7 +16,7 @@ Jogo de plataforma 2D para Android, desenvolvido em Java para a disciplina de Pr
 
 [Baixar o APK de demonstração](https://github.com/MateusMcR/mini-platform-adventure/raw/refs/heads/main/downloads/Trilha-dos-Farois.apk). Requer Android 7.0 ou superior. Abra o aplicativo em paisagem e toque em **Iniciar expedição**. Na carta, toque em uma ilha e em **Entrar na fase**. Acender o farol libera a próxima rota. Você pode revisitar ilhas liberadas com três vidas de treino. A campanha inteira funciona offline.
 
-O APK 1.3 usa instalação paralela e pode conviver com as versões anteriores. A campanha desta instalação começa separada.
+O APK 1.3 usa instalação paralela e pode conviver com as versões anteriores. A campanha desta instalação começa separada. Para copiar campanha e ranking da 1.2 antes de abrir a 1.3, use `python tools/importar_campanha.py` com depuração USB e ADB no computador.
 
 | Ação | No celular | No teclado |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ O eco da concha atordoa criaturas próximas. Salte sobre os obstáculos do terre
 
 ## A maré profunda (versão 1.3)
 
-A abertura tem três planos animados: toque para avançar ou use **Pular**. O diário permite rever a introdução. Todas as fases ganharam uma enseada e um bosque depois do percurso original. Na água, cada toque em **NADAR** dá uma braçada; solte para afundar. Ao lado do tronco, **SUBIR** leva à copa, onde há uma moeda. Caminhe para fora do galho para descer.
+A abertura tem três planos animados: toque para avançar ou use **Pular**. O diário permite rever a introdução. Todas as fases ganharam uma enseada e um bosque depois do percurso original. Na água, cada toque em **NADAR** dá uma braçada; solte para afundar. Ao lado do tronco, **SUBIR** leva à copa, onde há uma moeda. No alto do tronco use **DESCER**, ou caminhe até a ponta do galho para saltar.
 
 O sexto farol encerra a campanha com o retorno do Aurora e os créditos. Na carta surge a sétima ilha opcional, **Santuário da Ressaca**. Na arena, pule a onda da sentinela e use **ECO** perto da pérola dourada. Três acertos em aberturas diferentes liberam o farol do santuário. A visita usa vidas próprias.
 

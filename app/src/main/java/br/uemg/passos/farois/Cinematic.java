@@ -11,6 +11,7 @@ final class Cinematic extends View {
   private final MainActivity host;
   private final Bitmap port, night, woods;
   private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
+  private final Path sail=new Path();
   private final RectF frame=new RectF();
   private long last;
   private float elapsed;
@@ -60,7 +61,7 @@ final class Cinematic extends View {
       float y=220+2*(float)Math.sin(t*12);
       block(c,x,y,46,6,0xff514937);block(c,x+6,y+6,33,4,0xff614d38);
       block(c,x+20,y-34,2,34,0xff564c3c);
-      Path sail=new Path();sail.moveTo(x+19,y-32);sail.lineTo(x+19,y-2);sail.lineTo(x+2,y-2);sail.close();
+      sail.rewind();sail.moveTo(x+19,y-32);sail.lineTo(x+19,y-2);sail.lineTo(x+2,y-2);sail.close();
       paint.setColor(Scenery.CREAM);c.drawPath(sail,paint);
       if(ending || scene==1){paint.setColor(Scenery.GOLD);c.drawCircle(x+36,y-3,2+2*(float)Math.abs(Math.sin(t*15)),paint);}
     }

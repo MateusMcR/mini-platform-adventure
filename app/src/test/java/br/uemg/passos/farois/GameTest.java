@@ -8,8 +8,8 @@ public class GameTest {
   @Test
   public void allSixMapsCanBeCrossedUsingOnlyPlayerInputs() {
     int score = 0, lives = 3;
-    for (int level = 0; level < Stage.BONUS; level++) {
-      Game g = new Game(level, score, lives);
+    for (int level = 0; level < Stage.ALL.length; level++) {
+      Game g = new Game(level, score, level==Stage.BONUS?3:lives);
       boolean crossingTrap = false;
       for (int tick = 0; tick < 16000 && g.status == Game.RUN; tick++) {
         Stage s = g.stage;
@@ -32,7 +32,14 @@ public class GameTest {
           float ahead = g.enemyX[i] - g.x;
           if (!g.dead[i] && ahead >= -5 && ahead < 68 && Math.abs(g.y - g.enemyY[i]) < 85) g.echo();
         }
-        g.step(crossingTrap && g.x > g.trapX() + 32 ? 0 : 1);
+        int direction=crossingTrap && g.x > g.trapX() + 32 ? 0 : 1;
+        if(g.fighting() && g.x>=g.bossX()-110){
+          direction=0;
+          if(g.vulnerable())g.echo();
+          float distance=g.waveX()-g.x;
+          if(g.grounded && g.cycle()>1 && distance>0 && distance<67)g.jump();
+        }
+        g.step(direction);
       }
       assertEquals("Travessia de " + g.stage.name, Game.CLEAR, g.status);
       assertTrue(g.checkpoint);
@@ -49,8 +56,8 @@ public class GameTest {
     g.x=s.trunk();g.y=s.top[s.grove];g.jump();
     for(int i=0;i<180;i++)g.step(0);
     assertEquals(s.canopy(),g.y,.1);assertTrue(g.coins[s.grove]);
-    for(int i=0;i<40;i++)g.step(-1);
-    assertTrue(g.y>s.canopy());
+    g.jump();for(int i=0;i<150;i++)g.step(0);
+    assertEquals(s.top[s.grove],g.y,.1);
   }
 
   @Test public void guardianRequiresThreeSeparateOpenings(){

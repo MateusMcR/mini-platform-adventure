@@ -42,6 +42,29 @@ public class AndroidFlowTest {
     throw new AssertionError("Botão ausente: " + name);
   }
 
+  @Test public void victoryShowsCreditsThenOpensBonus(){
+    activity.store.save(new Game(5,900,2));
+    button("Iniciar expedição").performClick();
+    activity.enterIsland();
+    GameView level=activity.view;
+    level.game.status=Game.CLEAR;
+    activity.result(level);
+    assertTrue(activity.film.ending);
+    activity.afterFilm(activity.film);
+    assertEquals(Stage.BONUS,activity.chart.selected);
+    activity.enterIsland();
+    assertEquals(Stage.BONUS,activity.view.game.index);
+    assertNull(activity.store.load());
+  }
+
+  @Test public void openingReturnsToFirstHarbor(){
+    activity.prefs.edit().remove("prologue").apply();
+    button("Iniciar expedição").performClick();
+    assertFalse(activity.film.ending);
+    activity.afterFilm(activity.film);
+    assertEquals(0,activity.chart.selected);
+  }
+
   @Test
   public void campSettingsResumeAndPause() {
     button("Caderno de campo").performClick();
